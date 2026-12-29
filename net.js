@@ -74,6 +74,7 @@ window.EC = (() => {
     // unreliable batches are skipped while the line is congested
     send(id, s, must) { const c = links.get(id)?.c; if (c?.open && (must || (c.dataChannel?.bufferedAmount || 0) < 60000)) c.send(bytes(s)); },
     poll() { if (!q.length) return ''; const r = JSON.stringify(q); q = []; return r; },
+    gpu() { try { const g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info'), n = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER); g.getExtension('WEBGL_lose_context')?.loseContext(); return String(n); } catch { return '?'; } },
     room: () => (new URLSearchParams(location.search).get('oda') || '').toUpperCase().slice(0, 8),
     link: code => location.origin + location.pathname + '?oda=' + code,
     copy(t) { navigator.clipboard?.writeText(t).catch(() => prompt('Davet linki', t)) ?? prompt('Davet linki', t); },
