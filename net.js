@@ -85,9 +85,6 @@ window.EC = (() => {
 // switches tabs. A worker keeps ticking then.
 (() => {
   const native = window.requestAnimationFrame.bind(window);
-  // laptops with two graphics cards: ask for the strong one
-  const gc = HTMLCanvasElement.prototype.getContext;
-  HTMLCanvasElement.prototype.getContext = function (kind, o) { return gc.call(this, kind, /webgl/.test(kind) ? { ...o, powerPreference: 'high-performance' } : o); };
   // refresh rate of the display, taken from the shortest gaps while the page loads
   const gaps = []; let last = 0;
   const see = t => { if (last && t > last) gaps.push(t - last); last = t; if (gaps.length < 90) native(see); };
